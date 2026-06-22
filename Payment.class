@@ -1,0 +1,39 @@
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:postgresql://localhost:5432/vehicle";
+        String user = "postgres";
+        String password = "root";
+
+        try (Connection conn = DriverManager.getConnection(url, user, password)) {
+
+            String sql = """
+                            SELECT vt.type_name, COUNT(*) AS total
+                            FROM vehicle v
+                            JOIN vehicle_type vt ON v.type_id = vt.type_id
+                            GROUP BY vt.type_name
+                        """;
+
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                String typeName = rs.getString("type_name");
+                int total = rs.getInt("total");
+
+                System.out.println(typeName + " -> " + total);
+            }
+
+        } 
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

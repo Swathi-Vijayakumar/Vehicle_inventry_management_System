@@ -1,0 +1,87 @@
+
+
+public class TwoWheeler extends Vehicle {
+
+    private int engineCC;
+    private double mileage;
+    private String fuelType;
+    private String gearType;
+    private double fuelTankCapacity;
+    private double weight;
+    private int topSpeed;
+
+    public int getEngineCC() {
+        return engineCC;
+    }
+
+    public double getMileage() {
+        return mileage;
+    }
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public String getGearType() {
+        return gearType;
+    }
+
+    public String getFuelType() {
+        return fuelType;
+    }
+
+    public double getFuelTankCapacity() {
+        return fuelTankCapacity;
+    }
+
+    public int getTopSpeed() {
+        return topSpeed;
+    }
+
+    public void setEngineCC(int engineCC) {
+        this.engineCC = engineCC;
+    }
+
+    public void setWeight(double weight) {
+        this.weight =  weight;
+    }
+
+    public void setMileage(double mileage) {
+        this.mileage = mileage;
+    }
+
+
+    public void setFuelType(String fuelType) {
+        this.fuelType = fuelType;
+    }
+
+    public void setGearType(String gearType) {
+        this.gearType = gearType;
+    }
+
+    public void setFuelTankCapacity(double fuelTankCapacity) {
+        this.fuelTankCapacity = fuelTankCapacity;
+    }
+
+    public void setTopSpeed(int topSpeed) {
+        this.topSpeed = topSpeed;
+    }
+
+    @Override
+    public void displayDetails() {
+        super.displayDetails();
+
+        System.out.printf("%-25s: %d%n", "Engine CC", engineCC);
+        System.out.printf("%-25s: %.2f%n", "Mileage", mileage);
+        System.out.printf("%-25s: %s%n", "Fuel Type", fuelType);
+        System.out.printf("%-25s: %.2f L%n", "Fuel Tank Capacity", fuelTankCapacity);
+        System.out.printf("%-25s: %s%n", "Gear Type", gearType);
+        System.out.printf("%-25s: %d km/h%n", "Top Speed", topSpeed);
+        System.out.printf("%-25s: %.2f kg%n", "Weight", weight);
+
+    }
+} 
+
+
+
+

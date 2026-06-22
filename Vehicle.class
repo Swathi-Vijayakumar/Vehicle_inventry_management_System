@@ -1,0 +1,82 @@
+
+
+public class Scooter extends TwoWheeler {
+
+    private int underSeatStorageCapacity;
+    private boolean hasExternalFuelLid;
+    private boolean hasBootLight;
+    private boolean hasUSBChargingPort;
+    private boolean isElectric;
+    private int wheelSize;
+    private boolean hasSideStandCutoff;
+
+    public int getUnderSeatStorageCapacity() {
+        return underSeatStorageCapacity;
+    }
+
+    public void setUnderSeatStorageCapacity(int underSeatStorageCapacity) {
+        this.underSeatStorageCapacity = underSeatStorageCapacity;
+    }
+
+    public boolean isHasExternalFuelLid() {
+        return hasExternalFuelLid;
+    }
+
+    public void setHasExternalFuelLid(boolean hasExternalFuelLid) {
+        this.hasExternalFuelLid = hasExternalFuelLid;
+    }
+
+    public boolean isHasBootLight() {
+        return hasBootLight;
+    }
+
+    public void setHasBootLight(boolean hasBootLight) {
+        this.hasBootLight = hasBootLight;
+    }
+
+    public boolean isHasUSBChargingPort() {
+        return hasUSBChargingPort;
+    }
+
+    public void setHasUSBChargingPort(boolean hasUSBChargingPort) {
+        this.hasUSBChargingPort = hasUSBChargingPort;
+    }
+
+    public boolean isElectric() {
+        return isElectric;
+    }
+
+    public void setElectric(boolean electric) {
+        isElectric = electric;
+    }
+
+    public int getWheelSize() {
+        return wheelSize;
+    }
+
+    public void setWheelSize(int wheelSize) {
+        this.wheelSize = wheelSize;
+    }
+
+    public boolean isHasSideStandCutoff() {
+        return hasSideStandCutoff;
+    }
+
+    public void setHasSideStandCutoff(boolean hasSideStandCutoff) {
+        this.hasSideStandCutoff = hasSideStandCutoff;
+    }
+
+    @Override
+    public void displayDetails() {
+
+        super.displayDetails();
+        System.out.printf("%-25s: %d L%n", "Under Seat Storage", underSeatStorageCapacity);
+        System.out.printf("%-25s: %s%n", "External Fuel Lid", hasExternalFuelLid);
+        System.out.printf("%-25s: %s%n", "Boot Light", hasBootLight);
+        System.out.printf("%-25s: %s%n", "USB Charging Port", hasUSBChargingPort);
+        System.out.printf("%-25s: %s%n", "Electric Scooter", isElectric);
+        System.out.printf("%-25s: %d inch%n", "Wheel Size", wheelSize);
+        System.out.printf("%-25s: %s%n", "Side Stand Cutoff", hasSideStandCutoff);
+        System.out.println("----------------------------------------------------");
+    }
+}

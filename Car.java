@@ -1,60 +1,42 @@
 
 
-public class Car extends FourWheeler {
+public class Bike extends TwoWheeler {
 
-    private String bodyType;
-    private String engineType;
-    private boolean hasAC;
-    private boolean hasSunroof;
-    private String infotainmentSystem;
-    private String safetyFeatures;
+    private int numberOfGears;
+    private String bikeType;
+    private boolean hasKickStart;
+    private boolean hasSelfStart;
 
-    public String getBodyType() {
-        return bodyType;
+    public int getNumberOfGears() {
+        return numberOfGears;
     }
 
-    public void setBodyType(String bodyType) {
-        this.bodyType = bodyType;
+    public void setNumberOfGears(int numberOfGears) {
+        this.numberOfGears = numberOfGears;
     }
 
-    public String getEngineType() {
-        return engineType;
+    public String getBikeType() {
+        return bikeType;
     }
 
-    public void setEngineType(String engineType) {
-        this.engineType = engineType;
+    public void setBikeType(String bikeType) {
+        this.bikeType = bikeType;
     }
 
-    public boolean isHasAC() {
-        return hasAC;
+    public boolean isHasKickStart() {
+        return hasKickStart;
     }
 
-    public void setHasAC(boolean hasAC) {
-        this.hasAC = hasAC;
+    public void setHasKickStart(boolean hasKickStart) {
+        this.hasKickStart = hasKickStart;
     }
 
-    public boolean isHasSunroof() {
-        return hasSunroof;
+    public boolean isHasSelfStart() {
+        return hasSelfStart;
     }
 
-    public void setHasSunroof(boolean hasSunroof) {
-        this.hasSunroof = hasSunroof;
-    }
-
-    public String getInfotainmentSystem() {
-        return infotainmentSystem;
-    }
-
-    public void setInfotainmentSystem(String infotainmentSystem) {
-        this.infotainmentSystem = infotainmentSystem;
-    }
-
-    public String getSafetyFeatures() {
-        return safetyFeatures;
-    }
-
-    public void setSafetyFeatures(String safetyFeatures) {
-        this.safetyFeatures = safetyFeatures;
+    public void setHasSelfStart(boolean hasSelfStart) {
+        this.hasSelfStart = hasSelfStart;
     }
 
     @Override
@@ -62,12 +44,10 @@ public class Car extends FourWheeler {
 
         super.displayDetails(); 
 
-        System.out.printf("%-25s: %s%n", "Body Type", bodyType);
-        System.out.printf("%-25s: %s%n", "Engine Type", engineType);
-        System.out.printf("%-25s: %s%n", "AC", hasAC);
-        System.out.printf("%-25s: %s%n", "Sunroof", hasSunroof);
-        System.out.printf("%-25s: %s%n", "Infotainment System", infotainmentSystem);
-        System.out.printf("%-25s: %s%n", "Safety Features", safetyFeatures);
+        System.out.printf("%-25s: %s%n", "Bike Type", bikeType);
+        System.out.printf("%-25s: %d%n", "Number Of Gears", numberOfGears);
+        System.out.printf("%-25s: %-3s%n", "Kick Start Available", hasKickStart ? "Yes" : "No");
+        System.out.printf("%-25s: %-3s%n", "Self Start Available", hasSelfStart ? "Yes" : "No");
 
         System.out.println("----------------------------------------------------");
     }

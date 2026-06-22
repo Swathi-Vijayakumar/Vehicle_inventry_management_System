@@ -1,0 +1,70 @@
+
+import java.util.Scanner;
+
+public class Payment {
+
+    int choice;
+    double discount = 0;
+    Scanner sc = new Scanner(System.in);
+
+    public void processPayment(double bill, String name, String modelChoice, String brandChoice, String colorChoice) {
+
+        double original = bill;
+        System.out.println("\nCan you please fill in these details..");
+
+        System.out.print("Phone no: ");
+        String ph = sc.next();
+        System.out.print("Email: ");
+        String mail = sc.next();
+        sc.nextLine();
+        System.out.print("Address: ");
+        String address = sc.nextLine();
+
+        System.out.println("\nThankyou " + name +"!");
+
+        System.out.println("You need to pay Rs." + bill + " " + name + ".");
+
+        System.out.print("\nPay now ? (yes / no) : ");
+        String decision = sc.next();
+
+        if(decision.equalsIgnoreCase("no")) {
+            System.out.println("\nPlease pay the required amount and enjoy your vechicle ride.");
+            return;
+        }
+        
+        System.out.println("\nSelect Payment Method:");
+        System.out.println("1. UPI (2% Discount)");
+        System.out.println("2. Cash");
+        System.out.print("Enter here: ");
+        choice = sc.nextInt();
+
+        if (choice == 1) {
+            discount = (bill * 2) / 100;
+            bill -= discount;
+        }
+
+        System.out.println("\nHere is your final bill..\n");
+        System.out.println("==============================================");
+        System.out.println("               SAI AUTOMOBILES");
+        System.out.println("==============================================");
+        System.out.println("\n          Customer details");
+        System.out.println("          _________________\n");
+        System.out.println("Customer name : " + name);
+        System.out.println("Phone no      : " + ph);
+        System.out.println("Email         : " + mail);
+        System.out.println("Address       : " + address);
+        System.out.println("\n          Purchase details");
+        System.out.println("          ________________\n");
+        System.out.println("Brand         : " + brandChoice);
+        System.out.println("Model         : " + modelChoice);
+        System.out.println("Color         : " + colorChoice);
+        System.out.println("Price         : " + original);
+        System.out.println("\n==============================================\n");
+        System.out.println("Discount Applied : " + discount);
+        System.out.println("Total Bill       : " + bill);
+        System.out.println("==============================================");
+
+        System.out.println("\nPayment of Rs." + bill + " Successful ! ");
+        System.out.println("\nHere's your vehicle. Enjoy! Thank you for visiting!");
+    }  
+}
